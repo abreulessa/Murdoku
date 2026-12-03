@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Caso Fechado — enigmas de lógica e mistério</title>
+  <meta name="description" content="Jogo de lógica no navegador: posicione os suspeitos no mapa da cena do crime e descubra quem estava sozinho com a vítima." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔎</text></svg>" />
+</head>
+<body>
+  <div class="fog"></div>
+
+  <!-- TELA INICIAL -->
+  <section id="screen-title" class="screen active">
+    <div class="title-wrap">
+      <div class="title-badge">🔎</div>
+      <h1 class="logo">CASO<br /><span>FECHADO</span></h1>
+      <p class="tagline">Enigmas de lógica com um assassino à solta.</p>
+      <div class="title-buttons">
+        <button class="btn btn-primary btn-lg" id="btn-continue">▶ Jogar</button>
+        <button class="btn btn-lg" id="btn-cases">🗂️ Escolher caso</button>
+        <button class="btn btn-lg" id="btn-random">🎲 Caso aleatório</button>
+        <button class="btn btn-lg" id="btn-manual">📖 Manual do detetive</button>
+      </div>
+      <p class="title-progress" id="title-progress"></p>
+    </div>
+  </section>
+
+  <!-- SELEÇÃO DE CASOS -->
+  <section id="screen-cases" class="screen">
+    <header class="topbar">
+      <button class="btn btn-ghost" data-go="title">← Início</button>
+      <h2 class="topbar-title">Arquivo de Casos</h2>
+      <div class="topbar-right"><span class="star-total" id="star-total"></span></div>
+    </header>
+    <div class="chapters" id="chapters"></div>
+  </section>
+
+  <!-- JOGO -->
+  <section id="screen-game" class="screen">
+    <header class="topbar">
+      <button class="btn btn-ghost" id="btn-back">← Casos</button>
+      <div class="topbar-title">
+        <small id="g-chapter"></small>
+        <span id="g-title"></span>
+      </div>
+      <div class="topbar-right">
+        <span class="timer" id="g-timer">00:00</span>
+        <span class="stars-live" id="g-stars"></span>
+        <button class="btn btn-ghost btn-icon" id="btn-help" title="Manual do detetive">📖</button>
+        <button class="btn btn-ghost btn-icon" id="btn-sound" title="Som">🔊</button>
+      </div>
+    </header>
+
+    <main class="game">
+      <aside class="panel dossier">
+        <div class="panel-head">
+          <h3>Dossiê</h3>
+          <button class="btn btn-small btn-ghost" id="btn-story">📜 Relato</button>
+        </div>
+        <div id="people" class="people"></div>
+      </aside>
+
+      <div class="board-area">
+        <div class="coach" id="coach"></div>
+        <div class="board-frame">
+          <div class="compass">N</div>
+          <div class="board-wrap" id="board-wrap">
+            <div class="col-labels" id="col-labels"></div>
+            <div class="row-labels" id="row-labels"></div>
+            <div class="board" id="board"></div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn tool" id="btn-note" title="Modo anotação (N)">✏️ <span>Anotar ✕</span></button>
+          <button class="btn tool" id="btn-undo" title="Desfazer (Ctrl+Z)">↶ <span>Desfazer</span></button>
+          <button class="btn tool" id="btn-reset" title="Recomeçar o caso">⟲ <span>Recomeçar</span></button>
+          <button class="btn tool tool-hint" id="btn-hint" title="Dica (custa uma estrela)">💡 <span>Dica</span></button>
+          <button class="btn tool tool-accuse" id="btn-accuse" title="Acusar o culpado" disabled>⚖️ <span>Acusar</span></button>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+
+      <aside class="panel legend">
+        <div class="panel-head"><h3>Legenda</h3></div>
+        <div id="legend-rooms" class="legend-block"></div>
+        <div id="legend-objs" class="legend-block"></div>
+        <div class="legend-block rules">
+          <h4>Regras de ouro</h4>
+          <ol>
+            <li>Exatamente <b>uma pessoa</b> por linha e por coluna.</li>
+            <li>Ninguém fica sobre objetos <b>bloqueantes</b>.</li>
+            <li>Todas as pistas são <b>verdadeiras</b>.</li>
+            <li>O culpado é a <b>única pessoa</b> no cômodo da vítima.</li>
+          </ol>
+        </div>
+        <label class="toggle"><input type="checkbox" id="opt-shade" /> Sombrear linhas/colunas ocupadas</label>
+      </aside>
+    </main>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-back" id="modal-back">
+    <div class="modal" id="modal"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div id="confetti"></div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/cases.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
